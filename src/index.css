@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Figtree", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Figtree", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #0B1226;
+  --color-panel: #111A38;
+  --color-panel2: #172142;
+  --color-edge: #2A3565;
+  --color-ink: #E9EEFF;
+  --color-dim: #8B96C2;
+  --color-faint: #5A6591;
+  /* Option B palette: money-green profit / clean flat red loss */
+  --color-profit: #2EBD85;
+  --color-loss: #E11D48;
+  --color-mint: #8FF0C2;
+
+  /* Option B card look: squared-off corners (~4-6px) */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
+}
+
+/* ---- Theme tokens ------------------------------------------------------ */
+:root {
+  --glow-rgb: 46, 189, 133; /* accent glow follows the active theme */
+  --loss-rgb: 225, 29, 72;
+  /* Deep emerald for solid fills (buttons, progress) — currency-like */
+  --color-profit-deep: #1B6B45;
+  --btn-ink: #EAFFF5; /* light text on deep-green buttons */
+  --ease-lux: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Typography tokens: base = signature ExtraBold, body = dense text */
+  --fw-base: 800;
+  --fw-body: 600;
+
+  /* Gradient stops (accent + surfaces) */
+  --grad-accent: linear-gradient(135deg, #2EBD85 0%, #1B8A58 55%, #14653F 100%);
+  --grad-accent-hover: linear-gradient(135deg, #3BD597 0%, #22A067 55%, #187A4C 100%);
+  --grad-loss: linear-gradient(135deg, #F43F5E 0%, #E11D48 60%, #BE123C 100%);
+  --grad-card:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.012) 32%, transparent 60%),
+    linear-gradient(345deg, rgba(46, 189, 133, 0.035) 0%, transparent 42%);
+  --grad-heading: linear-gradient(120deg, #FFFFFF 0%, #E9EEFF 45%, #9FB0E8 100%);
+
+  --bg-image:
+    radial-gradient(1100px 700px at 85% -10%, rgba(55, 87, 201, 0.26) 0%, transparent 60%),
+    radial-gradient(900px 620px at -10% 110%, rgba(46, 189, 133, 0.08) 0%, transparent 55%),
+    radial-gradient(700px 480px at 50% 120%, rgba(30, 41, 92, 0.35) 0%, transparent 60%),
+    linear-gradient(160deg, #0B1226 0%, #10183a 55%, #131B3A 100%);
+}
+
+/* "Slate": near-black background, gray-black cards, mint-green accents */
+html[data-theme="slate"] {
+  --color-canvas: #0A0A0F;
+  --color-panel: #111116;
+  --color-panel2: #17171E;
+  --color-edge: #27272F;
+  --color-ink: #EDEDF2;
+  --color-dim: #9B9BA6;
+  --color-faint: #63636E;
+  --color-profit: #5EEAA4;
+  --color-loss: #E11D48;
+  --color-mint: #B2FFD6;
+  --glow-rgb: 94, 234, 164;
+  --loss-rgb: 225, 29, 72;
+  --color-profit-deep: #157A4C;
+  --btn-ink: #EAFFF5;
+
+  --grad-accent: linear-gradient(135deg, #5EEAA4 0%, #23B172 55%, #157A4C 100%);
+  --grad-accent-hover: linear-gradient(135deg, #7DF2B6 0%, #2CC583 55%, #1B9059 100%);
+  --grad-card:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.012) 32%, transparent 60%),
+    linear-gradient(345deg, rgba(94, 234, 164, 0.03) 0%, transparent 42%);
+  --grad-heading: linear-gradient(120deg, #FFFFFF 0%, #EDEDF2 45%, #9C9CB0 100%);
+
+  --bg-image:
+    radial-gradient(1000px 640px at 85% -10%, rgba(94, 234, 164, 0.07) 0%, transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(94, 234, 164, 0.04) 0%, transparent 55%),
+    radial-gradient(700px 480px at 50% 120%, rgba(40, 40, 55, 0.5) 0%, transparent 60%),
+    linear-gradient(160deg, #0A0A0F 0%, #0E0E15 55%, #121218 100%);
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-canvas);
+  background-image: var(--bg-image);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  /* Figtree ExtraBold 800 (non-italic) — the app's signature typeface,
+     applied site-wide via these typography tokens. Adjust here to retune. */
+  font-weight: var(--fw-base);
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Form controls inherit the typeface (browsers reset them by default) */
+button, input, select, textarea {
+  font-family: inherit;
+  font-weight: var(--fw-base);
+  font-style: normal;
+}
+
+/* Dense/long-form text drops lighter for legibility: paragraphs, notes,
+   chat bubbles, table data, form inputs. Headings, key stats, buttons and
+   nav stay at full 800 ExtraBold. */
+p, li, td, textarea, input, select {
+  font-weight: var(--fw-body);
+}
+
+/* Weight utilities mapped onto the bold scale so hierarchy classes keep
+   meaning in dense areas while the overall aesthetic stays heavy. */
+.font-normal { font-weight: 500; }
+.font-medium { font-weight: 600; }
+.font-semibold { font-weight: 700; }
+.font-bold { font-weight: 800; }
+.font-extrabold { font-weight: 800; }
+
+/* Buttons always full ExtraBold */
+button { font-weight: var(--fw-base); }
+
+/* ---- Typography refinement --------------------------------------------- */
+h1, h2, h3, .font-display {
+  letter-spacing: -0.02em;
+}
+
+h1, h2, h3 {
+  font-weight: var(--fw-base);
+  font-style: normal;
+}
+
+/* Gradient headline treatment (applied to page titles / hero) */
+.grad-text {
+  background-image: var(--grad-heading);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.grad-text-profit {
+  background-image: linear-gradient(120deg, var(--color-mint) 0%, var(--color-profit) 60%, var(--color-profit-deep) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(var(--glow-rgb), 0.35));
+}
+
+/* Numbers: tabular figures keep numerals column-aligned in the trade table
+   and calendar grid. */
+.font-mono, input[type="number"] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+  font-style: normal;
+}
+
+/* Key stat numbers (large P&L, balances, percentages) at full ExtraBold */
+.text-lg.font-mono, .text-xl.font-mono, .text-2xl.font-mono, .text-3xl.font-mono,
+.font-mono.font-bold, .font-mono.font-extrabold {
+  font-weight: var(--fw-base);
+}
+
+/* ---- Gradient accent fills ---------------------------------------------- */
+/* Solid accent surfaces become a luxury emerald gradient; text/highlights
+   keep the brighter tone via --color-profit. (Opacity variants like
+   bg-profit/15 are separate utilities and keep the flat tint.) */
+.bg-profit {
+  background-color: var(--color-profit-deep);
+  background-image: var(--grad-accent);
+}
+
+/* ---- Glow treatment (subtle, follows the theme accent) ----------------- */
+
+/* Primary action buttons: gradient fill + soft accent bloom + micro-lift */
+button.bg-profit, a.bg-profit {
+  background-image: var(--grad-accent);
+  box-shadow:
+    0 0 14px -4px rgba(var(--glow-rgb), 0.5),
+    0 8px 20px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: box-shadow 0.25s var(--ease-lux), transform 0.18s var(--ease-lux), filter 0.18s var(--ease-lux);
+}
+button.bg-profit:hover, a.bg-profit:hover {
+  background-image: var(--grad-accent-hover);
+  filter: none;
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 24px -4px rgba(var(--glow-rgb), 0.65),
+    0 12px 24px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+button.bg-profit:active, a.bg-profit:active {
+  transform: translateY(0) scale(0.99);
+}
+button.bg-loss {
+  background-color: var(--color-loss);
+  background-image: var(--grad-loss);
+  box-shadow: 0 0 12px -4px rgba(var(--loss-rgb), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.18s var(--ease-lux), box-shadow 0.25s var(--ease-lux);
+}
+button.bg-loss:hover { transform: translateY(-1px); }
+
+/* Key stat numbers: gentle text glow in their own tone (kept subtle so red
+   never looks grainy/dithered) */
+.text-xl.text-profit, .text-2xl.text-profit, .text-3xl.text-profit {
+  text-shadow: 0 0 14px rgba(var(--glow-rgb), 0.3);
+}
+.text-xl.text-loss, .text-2xl.text-loss, .text-3xl.text-loss {
+  text-shadow: 0 0 12px rgba(var(--loss-rgb), 0.22);
+}
+
+/* Active nav / selected states */
+.nav-glow {
+  box-shadow: 0 0 16px -6px rgba(var(--glow-rgb), 0.5), inset 0 0 12px -8px rgba(var(--glow-rgb), 0.35);
+}
+
+/* ---- Card depth: gradient surface + hairline light + layered shadow ---- */
+.card-glow {
+  background-image: var(--grad-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 14px 36px -22px rgba(0, 0, 0, 0.7);
+  transition:
+    box-shadow 0.3s var(--ease-lux),
+    border-color 0.3s var(--ease-lux),
+    transform 0.25s var(--ease-lux);
+}
+.card-glow:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 18px 40px -22px rgba(0, 0, 0, 0.75),
+    0 0 30px -10px rgba(var(--glow-rgb), 0.2);
+}
+
+
+/* Smooth theme switching: crossfade colors instead of an instant jump */
+body,
+aside,
+header,
+button,
+input,
+select,
+textarea {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: var(--ease-lux);
+}
+
+/* Respect prefers-reduced-motion: collapse all animation/transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-glow:hover, button.bg-profit:hover, a.bg-profit:hover { transform: none; }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-edge); border-radius: 8px; border: 2px solid var(--color-canvas); }
+::-webkit-scrollbar-track { background: transparent; }
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.65) sepia(0.1) saturate(2) hue-rotate(190deg);
+  cursor: pointer;
+}
+
+select option {
+  background-color: #10182f;
+  color: var(--color-ink);
+}
+html[data-theme="slate"] select option {
+  background-color: #14141a;
+}
